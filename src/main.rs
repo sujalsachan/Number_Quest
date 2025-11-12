@@ -3,35 +3,43 @@ use std::cmp::Ordering;
 use std::io;
 
 fn main() {
-    println!("Welcome to Guessing Game !!");
+    println!();
+    println!("🎯 Welcome to the Guessing Game!");
+    println!();
+    println!("I'm thinking of a number between 1 and 100...");
+    println!("Can you guess it? 🤔");
+    println!();
 
-    let secret_number = rand::thread_rng().gen_range(1..=100);
+    let secret_number: i32 = rand::thread_rng().gen_range(1..=100);
 
     loop {
-        println!("Enter your Guess ( A Number ).");
+        println!("👉 Enter your guess:");
 
         let mut guess = String::new();
-
         io::stdin()
             .read_line(&mut guess)
-            .expect("Failed to Take Input ");
+            .expect("❌ Failed to read input.");
 
         let guess: i32 = match guess.trim().parse() {
             Ok(num) => num,
-            Err(_) => continue,
+            Err(_) => {
+                println!("⚠️  Please enter a valid number!\n");
+                continue;
+            }
         };
 
-        println!("Your Guess is {}!", guess);
+        println!("🔹 You guessed: {}", guess);
 
         match guess.cmp(&secret_number) {
             Ordering::Equal => {
-                println!("You Win!");
+                println!("\n🎉 Congratulations! You guessed the right number! 🎉");
                 break;
             }
-            Ordering::Greater => println!("Guess is Bigger!"),
-            Ordering::Less => println!("Guess is Smaller!"),
+            Ordering::Less => println!("📉 Too small! Try again.\n"),
+            Ordering::Greater => println!("📈 Too big! Try again.\n"),
         }
-
-        println!();
     }
+
+    println!("--------------------------------");
+    println!("🏁 Thanks for playing! See you next time!");
 }
